@@ -307,7 +307,7 @@
       '<div class="cert-badge">🎓</div>' +
       '<h2 class="cert-title">' + t('certTitle') + '</h2>' +
       '<p class="cert-intro">' + t('certIntro') + '</p>' +
-      '<div class="cert-name">' + (state.name || '') + '</div>' +
+      '<div class="cert-name">' + String(state.name || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</div>' +
       '<div class="cert-meta">' +
         '<span>' + t('certDate') + ' ' + dateStr + '</span>' +
         '<span>' + t('certScore') + ' ' + tt.total + ' / ' + tt.max + '</span>' +
